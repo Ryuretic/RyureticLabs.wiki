@@ -15,7 +15,7 @@ $ pip install ryu (ensures all ryu files are paths are current) <br>
 
 <br>
 
-Now visit https://github.gatech.edu/jcox70/RyureticLabs  and download the following files into their respective directeries: <br>
+Now visit https://github.com/Ryuretic/RyureticLabs  and download the following files into their respective directeries: <br>
 * mininet/examples/Ryuretic/RogueNat.py <br>
 * ryu/ryu/app/Ryuretic/Ryuretic_Intf.py Ryuretic.py Pkt_Parse13.py switch_mod13.py
 
