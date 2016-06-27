@@ -3,7 +3,7 @@ In this lab, you will use the virtual machine and Ryuretic scripts used in the p
 In this exercise, you will observe packet fields pkt[‘*’] and write a script to detect spoofed address resolution protocol (ARP) packets. When a spoofed ARP packet is detected, return appropriate values for Ryuretic’s fields[‘*’] and ops[‘*’] dictionary objects.  
 
 ## Setup 
-This lab will use the virtual machine from Lab 1 (Ryuretic). If not downloaded previously, visit https://github.gatech.edu/jcox70/ RyureticLabs  and download the following files into their respective directories: 
+This lab will use the virtual machine from Lab 1 (Ryuretic). If not downloaded previously, visit https://github.com/Ryuretic/RyureticLabs  and download the following files into their respective directories: 
 
 1. Location: [mininet/examples/Ryuretic/](https://github.gatech.edu/jcox70/RyureticLabs/tree/master/mininet/examples/Ryuretic)
    * ARP_Poison_Topo.py
