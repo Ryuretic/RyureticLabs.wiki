@@ -11,7 +11,7 @@ Open a terminal (Cntl+Alt+T)
 
 $ sudo apt-get update <br>
 $ sudo apt-get install gedit idle -y (useful editors) <br>
-$ pip install ryu (ensures all ryu files are paths are current) <br>
+$ pip install ryu (ensures all ryu files and paths are current) <br>
 
 <br>
 
