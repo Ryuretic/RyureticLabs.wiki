@@ -30,4 +30,4 @@ Then, copy the following files from this [Github directory](https://github.gatec
 1. In your controller terminal type: cd ryu
 2. Enter PYTHONPATH=. ./bin/ryu-manager ryu/app/Ryuretic/Ryuretic_Intf.py
 
-[Next Configuring Ryuretic_Intf.py](https://github.gatech.edu/jcox70/RyureticLabs/wiki/Configuring-Ryuretic_Intf.py)
+[Next Configuring Ryuretic_Intf.py](https://github.com/Ryuretic/RyureticLabs/wiki/Configuring-Ryuretic_Intf.py)
