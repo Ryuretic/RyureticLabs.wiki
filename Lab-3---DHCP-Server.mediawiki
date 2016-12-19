@@ -52,12 +52,9 @@ This lab will use the virtual machine from Lab 1 (Ryuretic). If not downloaded p
 # Start Mininet Topology:
 ## open another terminal
 ## type: sudo python mininet/examples/Ryuretic/DHCP_Topo.py
-## This will build your topology, activate your dhcp server,
-   initializes wireshark, and waits for user to configure
-   wireshark (select ok, ok, dhcp1-eth0, start)
+## This will build your topology, activate your dhcp server, initializes wireshark, and waits for user to configure wireshark (select ok, ok, dhcp1-eth0, start)
 ## hit enter.
-## Program runs dhclient on h1 and h2. Wireshark and Terminal
-   2 will display dhcp client requests, arps, etc.
+## Program runs dhclient on h1 and h2. Wireshark and Terminal 1 will display dhcp client requests, arps, etc.
 ## test network with commands and observe terminal 2 & wireshark
 ###  h1 ping -c2 h2
 ###  h3 ifconfig
