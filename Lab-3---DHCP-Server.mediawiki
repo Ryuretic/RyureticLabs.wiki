@@ -7,20 +7,6 @@ In this exercise, you will ...
 
 ==Setup==
 
-This lab will use the virtual machine from Lab 1 (Ryuretic). If not downloaded previously, visit https://github.com/Ryuretic/RyureticLabs and download the following files into their respective directories:
-
-Location: mininet/examples/Ryuretic/
-
-DHCP_Topo.py
-
-The other files were downloaded in the last lab and will be used again.
-Location: ryu/ryu/apps/Ryuretic/
-
-Ryuretic_Intf.py (you can use your previous file or download a new copy)
-Ryuretic.py
-Pkt_Parse13.py
-switch_mod13.py
-
 This lab also requires additional software (isc-dhcp-server) 
 
 #. Install DHCP Server:
@@ -31,15 +17,58 @@ This lab also requires additional software (isc-dhcp-server)
 #.  Modify dhcp.conf file:
 ##  Type: nano -w /etc/dhcp/dhcpd.conf
 ##  Place the below lines of code into the file
-### <code>
-    \# A slightly different configuration for an internal subnet.    
-    subnet 10.0.1.0 netmask 255.255.255.0 {    
-        range 10.0.1.10 10.0.1.30;    
-        option domain-name-servers 10.0.1.223, 8.8.4.4;    
-        \#  option domain-name "internal.example.org";    
-        option routers 10.0.1.222;    
-        option brocast-address 10.0.1.255;    
-      default-lease-time 600;    
-        max-lease-time 7200;    
-    }
-</code>    
+
+  
+ # A slightly different configuration for an internal subnet.    
+ subnet 10.0.1.0 netmask 255.255.255.0 {    
+    range 10.0.1.10 10.0.1.30;    
+    option domain-name-servers 10.0.1.223, 8.8.4.4;    
+    \#  option domain-name "internal.example.org";    
+    option routers 10.0.1.222;    
+    option brocast-address 10.0.1.255;    
+    default-lease-time 600;    
+    max-lease-time 7200;}
+ 
+
+This lab will use the virtual machine from Lab 1 (Ryuretic). If not downloaded previously, visit https://github.com/Ryuretic/RyureticLabs and download the following files into their respective directories:
+
+# Location: mininet/examples/Ryuretic/
+## DHCP_Topo.py
+
+# Location: ryu/ryu/apps/Ryuretic/
+## Ryuretic_Intf.py (you can use your previous file or download a new copy)
+## Ryuretic.py
+## Pkt_Parse13.py
+## switch_mod13.py
+
+
+
+# Start Ryuretic Controller:
+## open a terminal (terminal 1)
+## type: cd ryu
+## type: PYTHONPATH=. ./bin/ryu-manager ryu/app/Ryuretic/Ryuretic_Intf.py
+## The Ryuretic controller should now be running and waiting for you to start your topo.
+
+# Start Mininet Topology:
+## open another terminal
+## type: sudo python mininet/examples/Ryuretic/DHCP_Topo.py
+## This will build your topology, activate your dhcp server,
+   initializes wireshark, and waits for user to configure
+   wireshark (select ok, ok, dhcp1-eth0, start)
+## hit enter.
+## Program runs dhclient on h1 and h2. Wireshark and Terminal
+   2 will display dhcp client requests, arps, etc.
+## test network with commands and observe terminal 2 & wireshark
+###  h1 ping -c2 h2
+###  h3 ifconfig
+###  h3 dhclient ifconfig h3
+###  h3 ifconfig
+###  h2 wget themilpost.com
+###  h1 nmap -sU -p 67 --script=dhcp-discover 10.0.1.10-250
+## Check dhcp server leases
+###  type xterm dhcp1
+###  in xterm type: sudo tail /var/lib/dhcp/dhcpd.leases
+# To shutdown:
+## In terminal 1, hit cntl+c (exit Ryuretic controller)
+## In terminal 2, type exit
+## In terminal 2, type sudo mn -c
