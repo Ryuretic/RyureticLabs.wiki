@@ -1,0 +1,45 @@
+In this lab, you will use the virtual machine and Ryuretic scripts used in the previous lab. Dynamic Host Configuration Protocol (DHCP) dynamically allocates IP addresses and Gateway Router addresses to clients.  More to follow....
+
+The topology in this lab sets up a mininet architecture consisting of one NAT router, one switch, one dhcp server, and 6 hosts. IPs are only assigned to the NAT router and the DHCP server. Hosts are not assigned IPs until a dhclient
+request is made to obtain IPS from the DHCP server.
+
+In this exercise, you will ...
+
+==Setup==
+
+This lab will use the virtual machine from Lab 1 (Ryuretic). If not downloaded previously, visit https://github.com/Ryuretic/RyureticLabs and download the following files into their respective directories:
+
+Location: mininet/examples/Ryuretic/
+
+DHCP_Topo.py
+
+The other files were downloaded in the last lab and will be used again.
+Location: ryu/ryu/apps/Ryuretic/
+
+Ryuretic_Intf.py (you can use your previous file or download a new copy)
+Ryuretic.py
+Pkt_Parse13.py
+switch_mod13.py
+
+This lab also requires additional software (isc-dhcp-server) 
+
+#. Install DHCP Server:
+##  Open terminal, type ifconfig, record eth0 address
+###  enter: sudo apt-get update
+###  enter: sudo apt-get install isc-dhcp-server
+#### accept defaults
+#.  Modify dhcp.conf file:
+##  Type: nano -w /etc/dhcp/dhcpd.conf
+##  Place the below lines of code into the file
+### <code>
+    \# A slightly different configuration for an internal subnet.    
+    subnet 10.0.1.0 netmask 255.255.255.0 {    
+        range 10.0.1.10 10.0.1.30;    
+        option domain-name-servers 10.0.1.223, 8.8.4.4;    
+        \#  option domain-name "internal.example.org";    
+        option routers 10.0.1.222;    
+        option brocast-address 10.0.1.255;    
+      default-lease-time 600;    
+        max-lease-time 7200;    
+    }
+</code>    
