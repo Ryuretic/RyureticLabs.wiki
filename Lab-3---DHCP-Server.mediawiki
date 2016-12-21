@@ -1,4 +1,4 @@
-[This Lab is under development. Feel free to follow the setup. More will be added soon.]
+====This Lab is under development. Feel free to follow the setup. More will be added soon.====
 
 In this lab, you will use the virtual machine and Ryuretic scripts used in the previous lab. Dynamic Host Configuration Protocol (DHCP) dynamically allocates IP addresses and Gateway Router addresses to clients.  More to follow....
 
@@ -22,12 +22,12 @@ This lab also requires additional software (isc-dhcp-server)
 
   
  # A slightly different configuration for an internal subnet.    
- subnet 10.0.1.0 netmask 255.255.255.0 {    
-    range 10.0.1.10 10.0.1.30;    
-    option domain-name-servers 10.0.1.223, 8.8.4.4;    
+ subnet 10.0.0.0 netmask 255.255.255.0 {    
+    range 10.0.0.10 10.0.0.30;    
+    option domain-name-servers 8.8.8.8, 8.8.4.4;    
     \#  option domain-name "internal.example.org";    
-    option routers 10.0.1.222;    
-    option brocast-address 10.0.1.255;    
+    option routers 10.0.0.254;    
+    option broacast-address 10.0.0.255;    
     default-lease-time 600;    
     max-lease-time 7200;}
  
